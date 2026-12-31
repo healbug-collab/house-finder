@@ -141,10 +141,18 @@
     content.push({ type: 'text', text: input });
     const messages = [{ role: 'user', content }];
     const body = { model: MODELS.claude, max_tokens: 16000, messages };
-    if (o.webSearch) body.tools = [{ type: 'web_search_20250305', name: 'web_search', max_uses: 8, user_location: { type: 'approximate', country: 'KR', timezone: 'Asia/Seoul' } }];
+    if (o.webSearch) body.tools = [{ type: 'web_search_20250305', name: 'web_search', max_uses: 8, user_location: { type: 'approximate', country: 'KR', timezone: 'Asia/Seoul' }, ...(o.domains?.length ? { allowed_domains: o.domains } : {}) }];
     let text = '';
     for (let i = 0; i < 4; i++) {
-      const r = await call(body, o.signal, key), c = r.content || [];
+      let r;
+      try { r = await call(body, o.signal, key); }
+      catch (e) {
+        // 검색을 막아 둔 사이트가 섞이면 사이트 제한 없이 한 번 더 찾는다.
+        if (e.code !== 'invalid_request' || !body.tools?.[0].allowed_domains) throw e;
+        delete body.tools[0].allowed_domains;
+        r = await call(body, o.signal, key);
+      }
+      const c = r.content || [];
       // 마지막 검색 뒤에 쓴 글만 답으로 본다.
       let last = -1; c.forEach((b, n) => { if (b.type !== 'text') last = n; });
       if (last >= 0) text = '';
