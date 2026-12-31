@@ -40,6 +40,9 @@ jobs:
         run: |
           if [ -z "$UPLOAD_KEYSTORE_B64" ]; then echo "No upload key secrets yet: skipping AAB"; exit 0; fi
           echo "$UPLOAD_KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/upload.keystore"
+          # alias와 키 비밀번호는 비워 두면 키 파일에서 찾는다
+          export UPLOAD_KEY_PASSWORD="${UPLOAD_KEY_PASSWORD:-$UPLOAD_KEYSTORE_PASSWORD}"
+          export UPLOAD_KEY_ALIAS="${UPLOAD_KEY_ALIAS:-$(LC_ALL=C keytool -list -v -keystore "$RUNNER_TEMP/upload.keystore" -storepass:env UPLOAD_KEYSTORE_PASSWORD | sed -n 's/^Alias name: //p' | head -1)}"
           cd android
           UPLOAD_KEYSTORE_FILE="$RUNNER_TEMP/upload.keystore" ./gradlew bundleRelease --no-daemon
           cp app/build/outputs/bundle/release/app-release.aab ../house-finder-play.aab
