@@ -1,0 +1,25 @@
+name: Key test
+on: { push: { branches: [key-test] } }
+permissions: { contents: read }
+jobs:
+  make:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - shell: cmd
+        env: { KEYTEST: "1" }
+        run: |
+          copy keytest.bat "키 시험.bat"
+          call "키 시험.bat"
+          call "키 시험.bat"
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - shell: bash
+        run: |
+          cd "$USERPROFILE/house-finder-key"; ls -l
+          export PW="$(cat password.txt)"; [ ${#PW} = 32 ]
+          A="$(LC_ALL=C keytool -J-Duser.language=en -list -v -keystore upload.p12 -storepass:env PW | tr -d '\r' | sed -n 's/^Alias name: //p' | head -1)"
+          echo "alias=[$A]"; echo x > a; jar cf t.jar a
+          jarsigner -keystore upload.p12 -storepass:env PW -keypass:env PW t.jar "$A" | head -1
+          jarsigner -verify t.jar | head -2
+          echo KEYTEST_OK
