@@ -20,8 +20,8 @@ header button,header .file{background:transparent;color:#fff;border:1px solid #f
 #msg{margin-top:10px;min-height:1.5em}.mode{gap:6px;margin-bottom:14px}.mode button[aria-pressed=true]{background:#fff;color:#7d2817}header input.t,header select{background:var(--bg);color:var(--ink);border:0}.pics{display:flex;gap:6px;overflow-x:auto;margin:10px 0}.pics img{height:110px;border-radius:5px;flex:none}header a{color:#fff}#moa{margin-top:16px;padding-top:12px;border-top:1px solid #ffffff55}.mo{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:6px;background:#fff;font-weight:500;text-decoration:none}header a.mo{color:#7d2817}.noauto #find{display:none}.sites{gap:4px 16px;margin-top:8px;font-size:15px}</style>
 <header><div class="w"><h1>단독주택 매물 정리함</h1>
 <div class="r mode"><button data-m="web">웹에서 찾기</button><button data-m="in">글·사진 넣기</button></div>
-<div id="mweb"><p style="margin-bottom:10px">여러 부동산 사이트, 직거래 장터, 블로그를 한꺼번에 검색해 아래 목록에 정리합니다. 글에 없는 항목은 ‘미표기’로 둡니다.</p>
-<div class="r"><select id="wdeal" aria-label="거래"><option>매매</option><option>월세</option></select><button class="go" id="find">선택한 지역에서 매물 찾기</button><button id="stop" hidden>그만 찾기</button></div>
+<div id="mweb"><p style="margin-bottom:10px">지역을 고르고 새로고침하면 여러 부동산 사이트를 검색해 새 매물을 모두 모읍니다. 모은 뒤 아래 ‘골라 보기’에서 체크해 추리세요.</p>
+<div class="r"><select id="wdeal" aria-label="거래"><option>매매</option><option>월세</option></select><button class="go" id="find">고른 지역 매물 새로고침</button><button id="stop" hidden>그만 찾기</button></div>
 <div id="moa"><p><b>모두의 AI로 무료로 찾기</b> <span id="moareg"></span></p><p style="margin:4px 0 8px;font-size:15px">누르면 요청문이 복사되고 서비스가 열립니다. 거기에 붙여넣어 보낸 뒤, 답변 전체를 복사해 돌아오세요.</p><div class="r"><a class="mo" href="https://eeumcube.daum.net/moai?w=ai" target="_blank" rel="noopener">이음큐브 (KT)</a><a class="mo" href="https://all.adot.ai/" target="_blank" rel="noopener">에이닷올 (SKT)</a><a class="mo" href="https://ai4all.kakao.com" target="_blank" rel="noopener">톡톡박사 (카카오)</a><button id="moaback">답변 붙여넣기</button></div></div></div>
 <div id="min" hidden><label for="paste" style="display:block;margin-bottom:8px">매물 글을 복사해 붙여넣거나 집 사진, 화면 캡처를 넣으세요. 글은 여러 건도 됩니다.</label>
 <textarea id="paste" placeholder="매물 제목, 가격, 설명, 링크 주소까지 그대로 붙여넣기"></textarea>
@@ -35,7 +35,7 @@ header button,header .file{background:transparent;color:#fff;border:1px solid #f
 fieldset{border:0;padding:0;margin:0 0 12px}legend{font-weight:700;padding:0;margin-bottom:4px}.chip{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);cursor:pointer}.chip input{min-height:0;width:18px;height:18px;margin:0;accent-color:var(--act)}
 article{border-top:2px solid var(--ink);padding:16px 0 18px}.top{display:flex;justify-content:space-between;gap:12px;align-items:start}h3{font-size:19px;line-height:1.35}.lk{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:6px;background:var(--act);color:var(--on);font-weight:500;text-decoration:none}.pr{font-size:22px;font-weight:700;text-align:right;line-height:1.2;flex:none;max-width:48%}
 .strip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin:12px 0 10px}@media(max-width:640px){.strip{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.cell{padding:7px 8px;border-radius:5px;font-size:14px;line-height:1.3;background:var(--fill)}.cell i{font-style:normal;display:block;font-size:13px}.cell b{display:block}.ok{background:var(--okbg);color:var(--ok)}.unk{background:var(--unbg);color:var(--un)}.no{background:var(--ink);color:var(--bg)}
+.cell{padding:7px 8px;border-radius:5px;font-size:14px;line-height:1.3;background:var(--fill)}.cell i{font-style:normal;display:block;font-size:13px}.cell b{display:block}.ok{background:var(--okbg);color:var(--ok)}.mis{background:transparent;border:1px dashed var(--line);color:var(--soft)}.mis b{font-weight:400}.new{display:inline-block;background:var(--act);color:var(--on);border-radius:4px;padding:1px 8px;font-size:13px;font-weight:700;margin-bottom:4px}#cond .chip{min-height:40px;padding:0 10px}#cond .chip em{font-style:normal;color:var(--soft);font-size:13px}#cond .chip:has(:checked){background:var(--okbg);border-color:var(--ok)}#cond fieldset{display:grid;grid-template-columns:56px minmax(0,1fr);gap:8px;align-items:start;margin-bottom:8px}#cond legend{float:left;line-height:40px;margin:0}#cond fieldset .r{gap:6px}.unk{background:var(--unbg);color:var(--un)}.no{background:var(--ink);color:var(--bg)}
 .warn{background:var(--unbg);color:var(--un);padding:8px 12px;border-radius:5px;margin-bottom:10px;font-size:15px}
 .d{margin-top:12px;display:grid;gap:14px}.row{display:grid;grid-template-columns:64px minmax(0,170px) minmax(0,1fr);gap:10px;align-items:center;padding:4px 0}.row select,.row input{width:100%}@media(max-width:560px){.row{grid-template-columns:64px minmax(0,1fr)}.row .s{grid-column:2}}
 .d textarea{width:100%;height:80px}.raw{white-space:pre-wrap;max-height:260px;overflow:auto;background:var(--fill);padding:12px;border-radius:6px;font-size:14px}
@@ -45,8 +45,8 @@ article{border-top:2px solid var(--ink);padding:16px 0 18px}.top{display:flex;ju
 #toast{position:fixed;left:16px;right:16px;bottom:calc(16px + max(var(--safe-area-inset-bottom,0px),env(safe-area-inset-bottom,0px)));max-width:460px;margin:auto;background:var(--ink);color:var(--bg);padding:8px 8px 8px 16px;border-radius:8px;display:flex;align-items:center;justify-content:space-between;gap:10px}#toast button{background:transparent;border-color:currentColor}</style>
 <main class="w"><div id="lay"><section id="map"><div id="mbox"><svg id="kr" role="group" aria-label="전국 지도"></svg><button id="mback" hidden>전국 보기</button></div><div id="mp" aria-live="polite"></div><p class="s" style="font-size:13px">경계: 통계청 2018년 자료를 2026년 행정구역에 맞춰 가공</p></section><div id="right">
 <div id="tabs"></div>
-<div class="r bar"><input id="q" type="search" placeholder="지역, 제목, 메모 검색" aria-label="검색"><select id="fdeal" aria-label="거래 종류"><option value="">거래 전체</option><option>매매</option><option>월세</option><option>전세</option></select><select id="fst" aria-label="진행 상태"></select><select id="sort" aria-label="정렬"><option value="fit">조건 많이 맞는순</option><option value="new">최근 추가순</option><option value="cheap">가격 낮은순</option><option value="land">대지 넓은순</option></select><button id="xls">엑셀용 복사</button><button id="bak">백업 복사</button></div>
-<section id="reg"><div class="r" id="rsel"></div><details class="c" id="rbox"><summary>희망 지역 고르기 <span class="s">전국 시·도, 시·군·구</span></summary><div class="r" id="sido"></div><div class="r" id="gu"></div></details></section><details class="c"><summary>내 조건 <span class="s" id="csum"></span></summary><div id="cond"></div></details>
+<div class="r" style="margin:12px 0 0"><button class="go" id="re">매물 새로고침</button><span class="s" id="last"></span></div><div class="r bar"><input id="q" type="search" placeholder="지역, 제목, 메모 검색" aria-label="검색"><select id="fdeal" aria-label="거래 종류"><option value="">거래 전체</option><option>매매</option><option>월세</option><option>전세</option></select><select id="fst" aria-label="진행 상태"></select><select id="sort" aria-label="정렬"><option value="fit">많이 맞는순</option><option value="new">최근 추가순</option><option value="cheap">가격 낮은순</option><option value="land">대지 넓은순</option></select><button id="xls">엑셀용 복사</button><button id="bak">백업 복사</button></div>
+<section id="reg"><div class="r" id="rsel"></div><details class="c" id="rbox"><summary>지역 고르기 <span class="s">전국 시·도, 시·군·구</span></summary><div class="r" id="sido"></div><div class="r" id="gu"></div></details></section><details class="c" open><summary>골라 보기 <span class="s" id="csum"></span></summary><div id="cond"></div></details>
 <section id="empty" hidden><svg viewBox="0 0 440 280" role="img" aria-label="단독주택 그림에 구조, 난방, 오수, 마당 확인 항목이 표시됨"><rect y="205" width="440" height="75" fill="#7d9a4f"/><path d="M0 250h440v30H0z" fill="#7a5a43"/><path d="M110 105h200v105H110z" fill="#cfc8c2"/><path d="M255 105h55v105h-55z" fill="#aaa19a"/><path d="M92 108 150 48h142l38 60z" fill="#9c3520"/><path d="M255 48h37l38 60h-75z" fill="#74260f"/><path d="M135 130h50v38h-50z" fill="#f7e3a6"/><path d="M160 130v38M135 149h50" stroke="#5b4a3f" stroke-width="3"/><path d="M208 140h32v70h-32z" fill="#5b3a29"/><path d="M285 205v52h155" fill="none" stroke="#2c6f80" stroke-width="9"/><path d="M50 210v-40" stroke="#5b3a29" stroke-width="7"/><circle cx="50" cy="150" r="30" fill="#5d7a35"/><g fill="var(--ink)" font-size="16" font-weight="700"><text x="335" y="150">구조</text><text x="335" y="80">난방</text></g><g fill="#fff" font-size="16" font-weight="700"><text x="345" y="275">오수 직관</text><text x="70" y="236">마당</text></g><path d="M312 145h18M275 75h55" stroke="var(--ink)" stroke-width="2"/></svg>
 <div><h2>사이트마다 다른 표기를 한 가지 기준으로 맞춥니다</h2><p>적힌 내용으로 채우고, 안 적힌 항목은 ‘미표기’로 남깁니다. 사진만 보고 짐작한 값은 ‘추정’으로 따로 표시합니다.</p></div></section>
 <p id="none" hidden style="padding:28px 0">이 조건으로 보이는 매물이 없습니다. 위 탭이나 검색어를 바꿔 보세요.</p>
@@ -85,31 +85,36 @@ const GEO={"g":{"서울 강남구":["M774 873l14 5 7 5 9 15-4 6-7-3-5 5 0-4-6-8-
 const okReg=k=>typeof k==='string'&&(([a,b])=>a in REG&&(!b||REG[a].includes(b)))(k.split(' '));
 const nmReg=k=>k.includes(' ')||!REG[k].length?k:k+' 전체';
 const ST=['검토 전','관심','통화함','방문 예정','방문함','제외'];
-const DEF={kind:['단독','타운하우스'],struct:['철근콘크리트'],sewage:['직관'],heat:['도시가스','LPG'],water:['상수도'],yard:['있음'],store:['있음'],lift:['가능'],work:['있음'],regions:['전북 전주시','전북 완주군','충남 천안시','충남 아산시'],sale:30000,rent:null};
+const DEF={v:2,...Object.fromEntries(Object.keys(F).map(k=>[k,[]])),sites:[],regions:[],sale:null,rent:null,land:null,pref:null,last:null};
 const SEEN=['yard','store'],guess=(x,k)=>x.g?.[k]&&!(x.g[k]==='photo'&&SEEN.includes(k));
-let cond=structuredClone(DEF),items=[],tab='all',open=new Set,db=null,sample=null,assets=null,pend=false,loaded=false,allReg=false,focus='',mz='',sd='전북',ctl=null,undo=null,tt;
+let cond=structuredClone(DEF),items=[],tab='match',open=new Set,fresh=new Set,db=null,sample=null,assets=null,pend=false,loaded=false,allReg=false,focus='',mz='',sd='전북',ctl=null,undo=null,tt;
 const won=n=>{n=Math.round(n);const a=Math.floor(n/1e4),b=n%1e4;return (a?a+'억':'')+(b?(a?' ':'')+b.toLocaleString()+'만':'')||'0'};
 const price=x=>x.deal==='월세'?(x.rent==null?'월세 미표기':`월세 ${x.dep==null?'?':won(x.dep)} / ${won(x.rent)}`):x.price==null?'가격 미표기':`${x.deal||''} ${won(x.price)}`;
 const m2=n=>n==null?'미표기':`${+(+n).toFixed(1)}㎡ (${Math.round(n/3.3058)}평)`;
-function checks(x){const o={};for(const k in F){const v=x[k],all=F[k][1].every(a=>cond[k].includes(a));o[k]=all?(v?'ok':'info'):!v||guess(x,k)?'unk':cond[k].includes(v)?'ok':'no'}
- const p=x.deal==='월세'?x.rent:x.price,m=x.deal==='월세'?cond.rent:x.deal==='매매'?cond.sale:null;o.price=p==null?'unk':m&&p>m?'no':'ok';o.region=!cond.regions.length?'info':!known(x.addr)?'unk':cond.regions.some(k=>inReg(x.addr,k))||(focus&&inReg(x.addr,focus))?'ok':'no';return o}
+const act=k=>cond[k].length>0&&cond[k].length<F[k][1].length;
+const anyAct=()=>Object.keys(F).some(act)||!!(cond.sale||cond.rent||cond.land);
+function checks(x){const o={};for(const k in F)o[k]=!act(k)?'info':!x[k]?'unk':cond[k].includes(x[k])?'ok':'no';
+ const p=x.deal==='월세'?x.rent:x.price,m=x.deal==='월세'?cond.rent:cond.sale;o.price=!m?'info':p==null?'unk':p>m?'no':'ok';
+ o.land=!cond.land?'info':x.land==null?'unk':x.land/3.3058+.5>=cond.land?'ok':'no';
+ o.region=!cond.regions.length?'info':!known(x.addr)?'unk':cond.regions.some(k=>inReg(x.addr,k))||(focus&&inReg(x.addr,focus))?'ok':'no';return o}
+const full=x=>Object.keys(F).filter(k=>x[k]).length,sk=t=>String(t||'').replace(/\s|부동산$/g,'')||'기타';
 const cnt=x=>{const v=Object.values(checks(x));return ['ok','unk','no'].map(t=>v.filter(a=>a===t).length)};
-const fit=x=>{const[a,,n]=cnt(x);return a*2-n*5+(x.heat==='도시가스'?1:0)};
+const fit=x=>{const[a,,n]=cnt(x);return a*2-n*5+full(x)*.2+(fresh.has(x.id)?.1:0)};
 const verdict=x=>{const v=Object.values(checks(x));return v.includes('no')?'no':v.includes('unk')?'unk':'ok'};
 const dup=x=>items.find(y=>y.id!==x.id&&((x.url&&x.url===y.url)||(x.land&&x.floor&&Math.abs(x.land-y.land)<1&&Math.abs(x.floor-y.floor)<1&&x.deal===y.deal)));
-const asks=x=>{const c=checks(x);return Object.keys(ASK).filter(k=>c[k]==='unk').map(k=>ASK[k])};
-function shown(){const q=$('q').value.trim().toLowerCase(),d=$('fdeal').value,s=$('fst').value,o=$('sort').value;
- const base=items.filter(x=>(!q||[x.title,x.addr,x.memo,x.site].join(' ').toLowerCase().includes(q))&&(!d||x.deal===d)&&(s?x.status===s:x.status!=='제외')&&(focus?!!x.addr&&inReg(x.addr,focus):allReg||checks(x).region!=='no'));
+const asks=x=>Object.keys(ASK).filter(k=>k==='region'?!known(x.addr):k==='price'?(x.deal==='월세'?x.rent:x.price)==null:!x[k]||guess(x,k)).map(k=>ASK[k]);
+function shown(nosite){const q=$('q').value.trim().toLowerCase(),d=$('fdeal').value,s=$('fst').value,o=$('sort').value;
+ const base=items.filter(x=>(!q||[x.title,x.addr,x.memo,x.site].join(' ').toLowerCase().includes(q))&&(!d||x.deal===d)&&(!cond.sites.length||nosite||cond.sites.includes(sk(x.site)))&&(s?x.status===s:x.status!=='제외')&&(focus?!!x.addr&&inReg(x.addr,focus):allReg||checks(x).region!=='no'));
  const p=x=>(x.deal==='월세'?x.rent:x.price)??1e12;
  base.sort(o==='fit'?(a,b)=>fit(b)-fit(a):o==='cheap'?(a,b)=>p(a)-p(b):o==='land'?(a,b)=>(b.land||0)-(a.land||0):(a,b)=>(b.at||0)-(a.at||0));return base}
 const opt=(l,v,e)=>(e?`<option value="">${e}</option>`:'')+l.map(a=>`<option${a===v?' selected':''}>${esc(a)}</option>`).join('');
 const NUM={price:'매매·전세(만원)',dep:'보증금(만원)',rent:'월세(만원)',land:'대지(㎡)',floor:'건물(㎡)',year:'준공 연도',sfloor:'창고(㎡)',ceil:'창고 층고(m)'};
 function card(x){const c=checks(x),d=dup(x),id=esc(x.id),as=asks(x),mis=x.siteCat&&x.kind&&!['단독','타운하우스'].includes(x.kind)&&/단독|전원/.test(x.siteCat);
- const lk=/^https?:\/\//.test(x.url||''),cell=(k,n,v)=>`<div class="cell ${c[k]}"><i>${n}</i><b>${esc(v||'미표기')}</b></div>`;
- return `<article data-id="${id}"><div class="top"><div><h3>${lk?`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title||'제목 없음')}</a>`:esc(x.title||'제목 없음')}</h3><p class="s">${esc([x.addr||'주소 미표기',x.site,x.siteCat&&'사이트 분류: '+x.siteCat].filter(Boolean).join(' · '))}</p></div><div class="pr">${esc(price(x))}</div></div>
-<div class="strip">${Object.keys(F).map(k=>cell(k,F[k][0],x[k]&&(guess(x,k)?x[k]+' 추정':x[k]))).join('')}${cell('region','지역',{ok:'희망 지역',unk:'미표기',no:'지역 밖',info:'무관'}[c.region])}${cell('price','가격',{ok:'조건 안',unk:'미표기',no:'초과'}[c.price])}</div>
+ const lk=/^https?:\/\//.test(x.url||''),cell=(k,n,v)=>`<div class="cell ${c[k]==='info'&&!v?'mis':c[k]}"><i>${n}</i><b>${esc(v||'미표기')}</b></div>`;
+ return `<article data-id="${id}"><div class="top"><div>${fresh.has(x.id)?'<span class="new">새로 찾음</span>':''}<h3>${lk?`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title||'제목 없음')}</a>`:esc(x.title||'제목 없음')}</h3><p class="s">${esc([x.addr||'주소 미표기',x.site,x.siteCat&&'사이트 분류: '+x.siteCat].filter(Boolean).join(' · '))}</p></div><div class="pr">${esc(price(x))}</div></div>
+<div class="strip">${Object.keys(F).map(k=>cell(k,F[k][0],x[k]&&(guess(x,k)?x[k]+' 추정':x[k]))).join('')}${c.region==='info'?'':cell('region','지역',{ok:'고른 지역',unk:'미표기',no:'지역 밖'}[c.region])}${c.price==='info'?'':cell('price','가격',{ok:'조건 안',unk:'미표기',no:'초과'}[c.price])}${c.land==='info'?'':cell('land','대지',{ok:'조건 안',unk:'미표기',no:'작음'}[c.land])}</div>
 ${x.pics?.length?`<div class="pics">${x.pics.map(p=>/^[\w.-]+$/.test(p)?`<img src="${window.__blob?.[p]||'/_blob/'+p}" alt="매물 사진" loading="lazy">`:'').join('')}</div>`:''}${mis?`<p class="warn">사이트에는 ‘${esc(x.siteCat)}’으로 올라왔지만 내용은 ${esc(x.kind)}로 보입니다.</p>`:''}${d?`<p class="warn">‘${esc(d.title||'다른 매물')}’과 같은 집일 수 있습니다.</p>`:''}
-<div class="r"><span class="s" style="flex:1 1 230px">대지 ${m2(x.land)} · 건물 ${m2(x.floor)} · 준공 ${esc(x.year||'미표기')}${x.sfloor?' · 창고 '+m2(x.sfloor):''}<br>맞음 ${cnt(x)[0]} · 확인할 것 ${cnt(x)[1]} · 안 맞음 ${cnt(x)[2]}${x.web?' · 웹에서 찾음, 아직 파는지 확인 필요':''}</span>${lk?`<a class="lk" href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.site||'매물')} 페이지 열기</a>`:''}<select data-f="status" aria-label="진행 상태">${opt(ST,x.status)}</select><button data-a="open" aria-expanded="${open.has(x.id)}">${open.has(x.id)?'접기':'자세히·수정'}</button></div>
+<div class="r"><span class="s" style="flex:1 1 230px">대지 ${m2(x.land)} · 건물 ${m2(x.floor)} · 준공 ${esc(x.year||'미표기')}${x.sfloor?' · 창고 '+m2(x.sfloor):''}<br>${anyAct()?`맞음 ${cnt(x)[0]} · 미표기 ${cnt(x)[1]} · 안 맞음 ${cnt(x)[2]}`:`적힌 항목 ${full(x)}/${Object.keys(F).length}`}${x.web?' · 웹에서 찾음, 아직 파는지 확인 필요':''}</span>${lk?`<a class="lk" href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.site||'매물')} 페이지 열기</a>`:''}<select data-f="status" aria-label="진행 상태">${opt(ST,x.status)}</select><button data-a="open" aria-expanded="${open.has(x.id)}">${open.has(x.id)?'접기':'자세히·수정'}</button></div>
 ${open.has(x.id)?`<div class="d">${x.memo0?`<p>${esc(x.memo0)}</p>`:''}${x.notes?.length?`<div><b>사진에서 보이는 것</b><ul style="margin:4px 0;padding-left:20px">${x.notes.map(a=>`<li>${esc(a)}</li>`).join('')}</ul></div>`:''}<div><label class="chip">사진 넣고 AI로 분석<input type="file" data-ph accept="image/jpeg,image/png,image/webp" multiple style="position:absolute;opacity:0;width:1px;height:1px;min-height:0;padding:0"></label></div>${as.length?`<div><b>중개사에게 물어볼 것</b><ul style="margin:4px 0 8px;padding-left:20px">${as.map(a=>`<li>${a}</li>`).join('')}</ul><button data-a="ask">질문 문자로 복사</button></div>`:''}
 <div><b>항목과 근거</b>${Object.keys(F).map(k=>`<div class="row"><label for="${k}-${id}">${F[k][0]}</label><select id="${k}-${id}" data-f="${k}">${opt(F[k][1],x[k],'미표기')}</select><span class="s">${esc(x.ev?.[k]?(x.ev[k]==='직접 입력'?'직접 입력함':(x.g?.[k]==='photo'?'사진: ':x.g?.[k]==='web'?'웹 요약: ':'근거: ')+'“'+x.ev[k]+'”'):'글에서 찾지 못함')}</span></div>`).join('')}</div>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px"><label>제목<input data-f="title" value="${esc(x.title)}" style="width:100%"></label><label>주소<input data-f="addr" value="${esc(x.addr)}" style="width:100%"></label><label>거래<select data-f="deal" style="width:100%">${opt(['매매','월세','전세'],x.deal,'미표기')}</select></label>${Object.keys(NUM).map(k=>`<label>${NUM[k]}<input data-f="${k}" inputmode="decimal" value="${esc(x[k])}" style="width:100%"></label>`).join('')}<label>매물 링크<input data-f="url" value="${esc(x.url)}" style="width:100%"></label></div>
@@ -117,12 +122,24 @@ ${open.has(x.id)?`<div class="d">${x.memo0?`<p>${esc(x.memo0)}</p>`:''}${x.notes
 <div class="r">${x.addr?`<a class="chip" href="https://map.naver.com/p/search/${encodeURIComponent(x.addr)}" target="_blank" rel="noopener">네이버 지도</a>`:''}<a class="chip" href="https://www.eais.go.kr" target="_blank" rel="noopener">건축물대장(세움터)</a><button data-a="del">삭제</button></div>
 ${x.raw?`<details><summary style="min-height:44px;cursor:pointer">붙여넣은 원문</summary><div class="raw">${esc(x.raw)}</div></details>`:''}</div>`:''}</article>`}
 function draw(force){if(!$('reg').contains(document.activeElement)||force)drawReg();if(!force&&$('list').contains(document.activeElement)&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){pend=true;return}pend=false;
- const b=shown(),n={all:b.length,ok:0,unk:0,no:0};b.forEach(x=>n[verdict(x)]++);
- $('tabs').innerHTML=[['all','전체'],['ok','조건 맞음'],['unk','확인 필요'],['no','안 맞음']].map(([k,t])=>`<button data-t="${k}" aria-pressed="${tab===k}"><b>${n[k]}</b>${t}</button>`).join('');
- const v=b.filter(x=>tab==='all'||verdict(x)===tab);$('list').innerHTML=v.map(card).join('');
+ const b=shown(),n={all:b.length,ok:0,unk:0,no:0};b.forEach(x=>n[verdict(x)]++);n.match=n.ok+n.unk;
+ const inTab=x=>tab==='all'||(tab==='match'?verdict(x)!=='no':verdict(x)===tab);
+ $('tabs').innerHTML=[['match','고른 조건'],['ok','모두 적힘'],['no','안 맞음'],['all','전체']].map(([k,t])=>`<button data-t="${k}" aria-pressed="${tab===k}"><b>${n[k]}</b>${t}</button>`).join('');
+ const v=b.filter(inTab);$('list').innerHTML=v.map(card).join('');
  $('empty').hidden=!loaded||items.length>0;$('none').hidden=!items.length||v.length>0;
- $('csum').textContent=`${cond.sale?'매매 '+won(cond.sale)+' 이하':'매매가 제한 없음'}${cond.rent?', 월세 '+won(cond.rent)+' 이하':''}, ${cond.struct.length===F.struct[1].length?'구조 무관':cond.struct.join('·')}`}
-function drawCond(){$('cond').innerHTML=`<p class="s" style="margin-bottom:10px">받아들일 수 있는 것에 체크하세요. 전부 체크하면 그 항목은 판정에서 빠집니다.</p>`+Object.keys(F).map(k=>`<fieldset><legend>${F[k][0]}</legend><div class="r">${F[k][1].map(v=>`<label class="chip"><input type="checkbox" data-c="${k}" value="${v}"${cond[k].includes(v)?' checked':''}>${v}</label>`).join('')}</div></fieldset>`).join('')+`<div class="r" style="padding-bottom:14px"><label>매매 상한(만원)<br><input id="csale" inputmode="numeric" value="${cond.sale??''}"></label><label>월세 상한(만원)<br><input id="crent" inputmode="numeric" value="${cond.rent??''}" placeholder="제한 없음"></label></div>`}
+ $('last').textContent=cond.last?'마지막 새로고침 '+new Date(cond.last).toLocaleString('ko-KR',{month:'long',day:'numeric',hour:'numeric',minute:'2-digit'}):'아직 새로고침하지 않았습니다';
+ const c=Object.keys(F).filter(act).map(k=>(['yard','store','lift','work'].includes(k)?F[k][0]+' ':'')+cond[k].join('·'));if(cond.sale)c.push('매매 '+won(cond.sale)+' 이하');if(cond.rent)c.push('월세 '+won(cond.rent)+' 이하');if(cond.land)c.push('대지 '+cond.land+'평 이상');if(cond.sites.length)c.push('사이트 '+cond.sites.length+'곳');
+ $('csum').textContent=c.join(', ')||'체크한 것 없음, 모두 표시';drawCond()}
+function drawCond(){const el=document.activeElement,here=$('cond').contains(el);if(here&&el.matches('input:not([type=checkbox])'))return;
+ const fid=here?el.id:'',b=shown(true),chip=(k,v,n,on,i)=>`<label class="chip"><input type="checkbox" id="c-${k}-${i}" data-c="${k}" value="${esc(v)}"${on?' checked':''}>${esc(v)} <em>${n}</em></label>`;
+ const row=(name,h,mis)=>`<fieldset><legend>${name}</legend><div class="r">${h}${mis?`<span class="s">미표기 ${mis}</span>`:''}</div></fieldset>`,sn={};b.forEach(x=>{const k=sk(x.site);sn[k]=(sn[k]||0)+1});cond.sites.forEach(k=>sn[k]??=0);
+ $('cond').innerHTML=`<div class="r" style="margin-bottom:12px">${cond.pref?'<button data-p="use">내 희망 조건 넣기</button>':''}<button data-p="save">지금 체크를 희망 조건으로 저장</button><button data-p="clear">모두 풀기</button></div>`
+ +Object.keys(F).map(k=>{const n=v=>b.filter(x=>x[k]===v).length,h=F[k][1].map((v,i)=>{const c=n(v),on=cond[k].includes(v);return c||on?chip(k,v,c,on,i):''}).join('');return row(F[k][0],h,b.filter(x=>!x[k]).length)}).join('')
+ +row('사이트',Object.keys(sn).sort((a,c)=>sn[c]-sn[a]).map((k,i)=>chip('sites',k,sn[k],cond.sites.includes(k),i)).join(''))
+ +`<div class="r" style="padding:6px 0 14px"><label>매매 상한(만원)<br><input id="csale" inputmode="numeric" value="${cond.sale??''}" placeholder="제한 없음" style="width:150px"></label><label>월세 상한(만원)<br><input id="crent" inputmode="numeric" value="${cond.rent??''}" placeholder="제한 없음" style="width:150px"></label><label>대지 최소(평)<br><input id="cland" inputmode="numeric" value="${cond.land??''}" placeholder="제한 없음" style="width:150px"></label></div>`;if(fid)$(fid)?.focus()}
+function applyCond(v){const a={};for(const k in F)a[k]=Array.isArray(v[k])?v[k].filter(z=>F[k][1].includes(z)):[];const n=structuredClone(DEF);
+ if(v.v===2){Object.assign(n,a);n.pref=v.pref&&typeof v.pref==='object'?v.pref:null;n.sites=Array.isArray(v.sites)?v.sites.map(String):[];n.sale=num(v.sale);n.rent=num(v.rent);n.land=num(v.land);n.last=num(v.last)}else n.pref={...a,sale:num(v.sale),rent:num(v.rent),land:null};
+ if(Array.isArray(v.regions))n.regions=v.regions.filter(okReg);cond=n}
 const NUDGE={경기:[95,75],서울:[0,-8],인천:[-95,10],세종:[0,-12],대전:[10,14],충남:[-40,20],충북:[-25,-45],경남:[-30,-10],부산:[45,25],울산:[45,0],대구:[0,0],전남광주:[0,25]};
 function drawMap(){const v=mz?GEO.s[mz][2]:[140,0,2890,3990],svg=$('kr'),k=Math.max(v[2]/(svg.clientWidth||360),v[3]/(svg.clientHeight||420)),live=items.filter(x=>x.status!=='제외'&&x.addr);
  svg.setAttribute('viewBox',v.join(' '));$('mback').hidden=!mz;
@@ -131,12 +148,12 @@ function drawMap(){const v=mz?GEO.s[mz][2]:[140,0,2890,3990],svg=$('kr'),k=Math.
  svg.innerHTML=(mz?Object.keys(REG).filter(a=>a!==mz).map(a=>`<path d="${GEO.s[a][0]}" data-k="${a}" style="opacity:.45"/>`).join(''):'')+ks.map(a=>`<path d="${geo(a)[0]}" data-k="${a}" tabindex="0" role="button" aria-label="${a} 매물 ${cn(a)}건" class="${a===focus?'f':wish(a)?'w1':''}"/>`).join('')
  +ks.map(a=>{let[x,y]=geo(a)[1];if(!mz&&NUDGE[a]){x+=NUDGE[a][0];y+=NUDGE[a][1]}const n=cn(a),t=mz&&a.includes(' ')?a.split(' ')[1]:a;return `<text x="${x}" y="${y}" font-size="${13*k}" class="${a===focus?'f':''}">${t}</text>`+(n?`<circle cx="${x}" cy="${y+15*k}" r="${10*k}"/><text class="n" x="${x}" y="${y+19.5*k}" font-size="${13*k}">${n}</text>`:'')}).join('');
  const l=focus?live.filter(x=>inReg(x.addr,focus)).sort((a,b)=>fit(b)-fit(a)):[];
- $('mp').innerHTML=focus?`<h2>${nmReg(focus)} 매물 ${l.length}건</h2>${l.length?`<ul>${l.slice(0,5).map(x=>{const u=/^https?:\/\//.test(x.url||''),b=`<b>${esc(x.title||'제목 없음')}</b><em>${esc(price(x))}</em>`;return `<li>${u?`<a href="${esc(x.url)}" target="_blank" rel="noopener">${b}</a>`:`<span class="i">${b}</span>`}</li>`}).join('')}</ul>${l.length>5?`<p class="s">나머지는 아래 목록에 있습니다.</p>`:''}`:'<p style="margin:6px 0 10px">아직 정리된 매물이 없습니다. 웹에서 찾아 채울 수 있습니다.</p>'}<div class="r"><button class="go" data-mf${$('find').disabled?' disabled':''}>이 지역 매물 찾기</button><button data-mw>${cond.regions.includes(focus)?'희망 지역에서 빼기':'희망 지역에 넣기'}</button><button data-mc>선택 풀기</button></div>`
- :'<p>지도에서 시·도를 누르면 확대되고, 시·군·구를 누르면 그 지역 매물만 정리해 보여 줍니다. 노란색은 희망 지역입니다.</p>'}
-function pick(k){if(!k)return;const a=k.split(' ')[0];if(mz!==a){mz=a;focus=a}else focus=k;sd=a;tab='all';draw(true);$('kr').querySelector(`path[tabindex][data-k="${focus}"]`)?.focus({preventScroll:true})}
+ $('mp').innerHTML=focus?`<h2>${nmReg(focus)} 매물 ${l.length}건</h2>${l.length?`<ul>${l.slice(0,5).map(x=>{const u=/^https?:\/\//.test(x.url||''),b=`<b>${esc(x.title||'제목 없음')}</b><em>${esc(price(x))}</em>`;return `<li>${u?`<a href="${esc(x.url)}" target="_blank" rel="noopener">${b}</a>`:`<span class="i">${b}</span>`}</li>`}).join('')}</ul>${l.length>5?`<p class="s">나머지는 아래 목록에 있습니다.</p>`:''}`:'<p style="margin:6px 0 10px">아직 정리된 매물이 없습니다. 웹에서 찾아 채울 수 있습니다.</p>'}<div class="r"><button class="go" data-mf${$('find').disabled?' disabled':''}>이 지역 새로고침</button><button data-mw>${cond.regions.includes(focus)?'고른 지역에서 빼기':'고른 지역에 넣기'}</button><button data-mc>선택 풀기</button></div>`
+ :'<p>지도에서 시·도를 누르면 확대되고, 시·군·구를 누르면 그 지역 매물만 정리해 보여 줍니다. 노란색은 고른 지역입니다.</p>'}
+function pick(k){if(!k)return;const a=k.split(' ')[0];if(mz!==a){mz=a;focus=a}else focus=k;sd=a;tab='match';draw(true);$('kr').querySelector(`path[tabindex][data-k="${focus}"]`)?.focus({preventScroll:true})}
 const togReg=k=>{const a=k.split(' ')[0];cond.regions=cond.regions.includes(k)?cond.regions.filter(z=>z!==k):cond.regions.filter(z=>k===a?!z.startsWith(a+' '):z!==a).concat(k)};
 function drawReg(){drawMap();moaReg=focus||null;drawMoa();const n=items.filter(x=>x.status!=='제외'&&checks(x).region==='no').length;
- $('rsel').innerHTML=(cond.regions.length?cond.regions.map(k=>`<button data-x="${k}" aria-label="${k} 빼기">${nmReg(k)} ×</button>`).join(''):'<b>희망 지역 없음, 전국 표시 중</b>')+(cond.regions.length?`<label class="chip"><input type="checkbox" id="allreg"${allReg?' checked':''}>다른 지역도 보기 (${n}건)</label>`:'');
+ $('rsel').innerHTML=(cond.regions.length?cond.regions.map(k=>`<button data-x="${k}" aria-label="${k} 빼기">${nmReg(k)} ×</button>`).join(''):'<b>고른 지역 없음, 전국 표시 중</b>')+(cond.regions.length?`<label class="chip"><input type="checkbox" id="allreg"${allReg?' checked':''}>다른 지역도 보기 (${n}건)</label>`:'');
  const c=a=>cond.regions.filter(k=>k===a||k.startsWith(a+' ')).length;$('sido').innerHTML=Object.keys(REG).map(a=>`<button data-s="${a}" aria-pressed="${a===sd}">${a}${c(a)?' '+c(a):''}</button>`).join('');
  const all=cond.regions.includes(sd);$('gu').innerHTML=`<label class="chip"><input type="checkbox" data-r="${sd}"${all?' checked':''}><b>${sd} 전체</b></label>`+REG[sd].map(b=>`<label class="chip"><input type="checkbox" data-r="${sd} ${b}"${cond.regions.includes(sd+' '+b)?' checked':''}>${b}</label>`).join('')}
 const saveReg=()=>{drawReg();saveCond()};
@@ -189,29 +206,33 @@ const why=e=>e?.ko?e.ko:e?.code==='rate_limited'?'사용 한도에 걸렸습니�
 async function photos(x,fs){if(!sample)return toast('지금은 AI 분석을 쓸 수 없습니다.');toast('사진을 분석하는 중입니다. 1분쯤 걸릴 수 있습니다.');
  try{const lim=await sample.limits();if(!lim.images)throw 0;fs=fs.slice(0,lim.images.maxCount||4);let r=await sample.json(PROMPT+PIC+'모든 사진은 같은 집이다. 객체 하나만 든 배열로 답한다.',{cache:false,images:fs});r=clean((Array.isArray(r)?r[0]:r)||{},'',true);const ids=await upload(fs);
   const y=items.find(i=>i.id===x.id);if(!y)return;y.ev={...y.ev};y.g={...y.g};for(const k in F)if(!y[k]&&r[k]){y[k]=r[k];y.ev[k]=r.ev[k];if(r.g[k])y.g[k]=r.g[k]}for(const k in NUM)y[k]??=r[k];y.notes=[...new Set([...(y.notes||[]),...r.notes])].slice(-12);y.pics=[...(y.pics||[]),...ids];save(y);draw(true);toast('사진 분석을 매물에 넣었습니다.')}catch(e){toast(why(e))}}
-async function find(only){const regs=Array.isArray(only)?only:cond.regions;if(!regs.length)return say('아래 ‘지역 고르기’에서 찾을 지역을 먼저 골라 주세요. 지도에서 눌러도 됩니다.');const lim=await sample?.limits().catch(()=>null);if(!lim?.webSearch)return say('지금 화면에서는 웹 검색을 쓸 수 없습니다. 글·사진 넣기를 이용해 주세요.');
- const d=$('wdeal').value,mx=d==='월세'?cond.rent:cond.sale,gs=[];for(let i=0;i<regs.length;i+=2)gs.push(regs.slice(i,i+2));let tot=0,done=0,err=null;ctl=new AbortController();$('find').disabled=true;$('stop').hidden=false;tab='all';if(!Array.isArray(only))focus='';draw(true);scrollTo({top:0,behavior:'smooth'});
- for(const g of gs){const reg=g.map(nmReg).join(', ');say(`${reg} 찾는 중 (${done+1}/${gs.length}). 지금까지 ${tot}건. 한 번에 몇 분 걸릴 수 있습니다…`);
-  try{let r=await sample.json(PROMPT.replace('아래 자료는','웹에서 찾은 내용은')+`\n할 일: 웹을 검색해 지금 올라와 있는 ${d} 매물을 찾는다. 지역: ${reg} (도심 근교 우선, 인접 읍·면 포함). ${mx?'가격 '+won(mx)+' 안팎까지. ':''}
-마당 있는 단독주택, 전원주택, 타운하우스만. 다가구, 원룸, 토지, 펜션은 뺀다. 원하는 것: 별도 창고(차량 리프트를 놓을 높이면 더 좋음), 도자기 작업 공간, ${cond.struct.join('·')} 구조, 상수도, 오수 직관, 도시가스 우선이고 LPG도 가능.
-지역마다 검색어를 바꿔 가며 부동산 포털, 지역 교차로, 직거래 장터, 중개사 홈페이지, 블로그를 두루 찾는다. 1년 넘은 글과 거래 완료는 뺀다. 조건이 일부 안 맞거나 안 적혀 있어도 후보로 넣고 모르는 값은 null.
-url은 검색에서 실제로 본 그 매물의 상세 페이지 주소만 쓴다. 지어내지 않는다. 최대 10건. 마지막 답은 JSON 배열만.`,{webSearch:true,cache:false,signal:ctl.signal});
-  r=(Array.isArray(r)?r:[]).filter(o=>o&&/^https?:\/\/[^/]+\/.+/.test(o.url||'')).map(o=>clean(o,'',false,true)).filter((x,i,l)=>l.findIndex(y=>y.url===x.url)===i&&!items.some(y=>y.url===x.url));r.forEach(x=>{items.push(x);save(x)});tot+=r.length;done++;draw()}catch(e){err=e;break}}
- $('find').disabled=false;$('stop').hidden=true;draw(true);
- say((err&&err.code!=='cancelled'?why(err)+' ':err?'찾기를 멈췄습니다. ':'')+(tot?`새 매물 ${tot}건을 넣었습니다. 검색 요약이라 값은 ‘추정’입니다. 원래 매물을 열어 확인하세요.`:err?'':'새로 찾은 매물이 없습니다. 이웃 시·군도 골라 보세요.'))}
+const PASS=['네이버 부동산에 실린 매물을 옮긴 글, 당근부동산, 직방, 다방, 피터팬, 부동산114, 부동산뱅크 같은 포털과 지역 교차로·벼룩시장(전주·천안·아산·익산교차로 등)','시골집·전원주택 직거래 장터, 귀농귀촌 카페, 지역 공인중개사 홈페이지와 블로그, 매물 소개 영상'];
+async function find(only){const regs=Array.isArray(only)?only:cond.regions;if(!regs.length)return say('지도나 ‘지역 고르기’에서 찾을 지역을 먼저 골라 주세요.');const lim=await sample?.limits().catch(()=>null);if(!lim?.webSearch)return say('지금 화면에서는 웹 검색을 쓸 수 없습니다. 아래 모두의 AI나 글·사진 넣기를 이용해 주세요.');
+ const d=$('wdeal').value,job=regs.flatMap(g=>PASS.map(p=>[g,p]));let tot=0,done=0,err=null;ctl=new AbortController();fresh=new Set;$('find').disabled=$('re').disabled=true;$('stop').hidden=false;tab='match';draw(true);scrollTo({top:0,behavior:'smooth'});
+ for(const[g,src]of job){say(`${nmReg(g)} 찾는 중 (${done+1}/${job.length}). 새 매물 ${tot}건. 한 번에 1~2분 걸립니다…`);
+  try{const had=items.filter(x=>x.url&&inReg(x.addr||'',g)).slice(-60).map(x=>x.url);
+  let r=await sample.json(PROMPT.replace('아래 자료는','웹에서 찾은 내용은')+`\n할 일: 웹을 여러 번 검색해 지금 올라와 있는 주택 ${d} 매물을 되도록 많이 모은다. 지역: ${nmReg(g)} (읍·면·동 이름을 바꿔 가며 검색).
+찾을 곳: ${src}.
+단독주택, 전원주택, 농가·시골집, 타운하우스, 상가주택, 다가구를 모두 넣는다. 가격, 구조, 난방, 오수, 창고 같은 조건으로 거르지 않는다. 아파트, 원룸 한 칸, 토지만 있는 매물, 펜션, 거래 완료, 1년 넘은 글은 뺀다.
+검색 결과에 구조, 난방, 수도, 오수(정화조·직관), 마당, 창고, 면적, 준공이 보이면 빠짐없이 적고, 안 보이면 null.
+이미 있는 매물은 빼고 다른 매물을 찾는다:${had.length?'\n'+had.join('\n'):' 없음'}
+url은 검색에서 실제로 본 그 매물의 상세 페이지 주소만 쓴다. 지어내지 않는다. site에는 사이트 이름을 꼭 적는다. 최대 15건. 마지막 답은 JSON 배열만.`,{webSearch:true,cache:false,signal:ctl.signal});
+  r=(Array.isArray(r)?r:[]).filter(o=>o&&/^https?:\/\/[^/]+\/.+/.test(o.url||'')).map(o=>clean(o,'',false,true)).filter((x,i,l)=>l.findIndex(y=>y.url===x.url)===i&&!items.some(y=>y.url===x.url));r.forEach(x=>{items.push(x);fresh.add(x.id);save(x)});tot+=r.length;done++;draw()}catch(e){if(e?.code==='invalid_json'){done++;continue}err=e;break}}
+ $('find').disabled=$('re').disabled=false;$('stop').hidden=true;if(done)cond.last=Date.now();saveCond();
+ say((err&&err.code!=='cancelled'?why(err)+' ':err?'새로고침을 멈췄습니다. ':'')+(tot?`새 매물 ${tot}건을 찾았습니다. 검색 요약이라 값은 ‘추정’이니 원래 매물을 열어 확인하세요.`:err?'':'새로 올라온 매물을 찾지 못했습니다. 이웃 시·군도 골라 보세요.'))}
 function restore(t){try{const o=JSON.parse(t);let n=0;for(const a of o.items){if(!/^[\w-]{1,40}$/.test(a.id)||items.some(y=>y.id===a.id||(a.url&&y.url===a.url)))continue;const x=clean({...a,ev:{}},'',false);for(const k in F){x[k]=F[k][1].includes(a[k])?a[k]:'';if(x[k])x.ev[k]=String(a.ev?.[k]||'백업').slice(0,100);if(['photo','web'].includes(a.g?.[k]))x.g[k]=a.g[k]}
  Object.assign(x,{id:a.id,url:/^https?:\/\//.test(a.url||'')?String(a.url):'',status:ST.includes(a.status)?a.status:'검토 전',memo:String(a.memo||''),memo0:String(a.memo0||''),raw:String(a.raw||'').slice(0,5000),web:!!a.web,at:+a.at||Date.now()});items.push(x);save(x);n++}
- if(o.cond){for(const k in F)if(Array.isArray(o.cond[k]))cond[k]=o.cond[k].filter(v=>F[k][1].includes(v));if(Array.isArray(o.cond.regions))cond.regions=o.cond.regions.filter(okReg);cond.sale=num(o.cond.sale);cond.rent=num(o.cond.rent);drawCond();saveCond()}
+ if(o.cond){applyCond(o.cond);saveCond()}
  $('paste').value='';draw(true);say(`백업에서 매물 ${n}건과 조건을 불러왔습니다. 사진은 백업에 들어 있지 않습니다.`)}catch{say('백업 내용이 온전하지 않습니다. 처음부터 끝까지 복사했는지 확인해 주세요.')}}
 window.__share=(t,fs)=>{mode('in');if(t)$('paste').value=t;if(fs?.length){const d=new DataTransfer;fs.forEach(f=>d.items.add(f));$('img').files=d.files;$('img').onchange()}scrollTo(0,0);say('공유받은 내용입니다. ‘정리해서 추가’를 눌러 주세요.')};
 window.__onBack=()=>{if(focus&&focus!==mz){focus=mz}else if(mz||focus){mz='';focus=''}else return false;draw(true);return true};
 let moaReg=null;
 const moaRegs=()=>moaReg?[moaReg]:cond.regions.slice(0,3);
-const reqText=()=>{const d=$('wdeal').value,mx=d==='월세'?cond.rent:cond.sale;return `웹을 검색해서 지금 올라와 있는 단독주택 ${d} 매물을 찾아 줘.
-지역: ${moaRegs().map(nmReg).join(', ')} (도심 근교 우선)${mx?`\n가격: ${won(mx)} 안팎까지`:''}
-원하는 집: 마당 있는 단독주택, 전원주택, 타운하우스. 별도 창고와 작업 공간이 있으면 더 좋음. ${cond.struct.join('·')} 구조, 상수도, 오수 직관, 도시가스나 LPG 난방.
-제외: 다가구, 원룸, 토지, 거래 완료, 1년 넘은 글.
-규칙: 실제로 찾은 매물만 최대 8건. 글에 없는 항목은 null로 두고 짐작하지 마. url은 그 매물이 실린 페이지의 실제 주소만. price는 만원 단위 숫자, land와 floor는 ㎡ 숫자.
+const reqText=()=>{const d=$('wdeal').value;return `웹을 검색해서 지금 올라와 있는 주택 ${d} 매물을 되도록 많이 찾아 줘.
+지역: ${moaRegs().map(nmReg).join(', ')}
+찾을 곳: 당근부동산, 직방, 피터팬, 지역 교차로, 시골집·전원주택 직거래 장터, 공인중개사 홈페이지와 블로그 등 여러 사이트.
+종류: 단독주택, 전원주택, 시골집, 타운하우스, 상가주택, 다가구. 가격이나 구조로 거르지 말고 모두. 아파트, 원룸, 토지, 거래 완료, 1년 넘은 글은 빼 줘.
+규칙: 실제로 찾은 매물만 최대 15건. 글에 없는 항목은 null로 두고 짐작하지 마. url은 그 매물이 실린 페이지의 실제 주소만. price는 만원 단위 숫자, land와 floor는 ㎡ 숫자.
 설명 없이 아래 형식의 JSON 배열만 코드 블록으로 답해 줘. ev에는 근거가 된 원문을 짧게 적어.
 [{"title":"","url":"","site":"","siteCat":"","addr":"충남 천안시 목천읍","deal":"${d}","price":0,"dep":null,"rent":null,"land":0,"floor":0,"year":0,${Object.keys(F).map(k=>`"${k}":"${F[k][1].join('|')}"`).join(',')},"ev":{${Object.keys(F).map(k=>`"${k}":""`).join(',')}}}]`};
 const drawMoa=()=>{const l=moaRegs();$('moareg').textContent=l.length?'· '+l.map(nmReg).join(', ')+(!moaReg&&cond.regions.length>3?' (앞의 3곳만)':''):'· 지역을 먼저 골라 주세요'};
@@ -231,8 +252,8 @@ async function add(){const t=$('paste').value.trim(),im=[...$('img').files];if(!
  if(!out.length)return say('매물 내용을 찾지 못했습니다. 가격이나 설명이 들어 있는지 확인해 주세요.');
  if(im.length&&out.length===1)out[0].pics=await upload(im);
  const had=out.length;out=out.filter(x=>!x.url||!items.some(y=>y.url===x.url));if(!out.length)return say(`이미 정리된 매물입니다. (${had}건)`);
- for(const x of out){if(!items.some(y=>y.id===x.id))items.push(x);save(x)}
- $('paste').value='';$('img').value='';$('fname').textContent='사진·캡처 넣기';tab='all';$('q').value='';$('fdeal').value='';$('fst').value='';draw(true);
+ for(const x of out){if(!items.some(y=>y.id===x.id))items.push(x);fresh.add(x.id);save(x)}
+ $('paste').value='';$('img').value='';$('fname').textContent='사진·캡처 넣기';tab='match';$('q').value='';$('fdeal').value='';$('fst').value='';draw(true);
  say(`${out.length}건을 추가했습니다.`+(basic!==false?` ${basic} AI 없이 단어 찾기로 정리했으니 항목을 꼭 확인하세요.`:'')+(ans?' AI 검색 답변이라 값은 ‘추정’입니다. 원래 매물을 열어 확인하세요.':'')+(db?'':' 저장소에 연결되지 않아 이 화면을 닫으면 사라집니다.'))}
 const copy=(t,m)=>navigator.clipboard.writeText(t).then(()=>toast(m),()=>toast('복사가 막혔습니다.'));
 $('moa').onclick=e=>{if(e.target.id==='moaback'){mode('in');$('paste').focus();return say('답변 전체를 붙여넣고 ‘정리해서 추가’를 눌러 주세요.')}if(!e.target.classList.contains('mo'))return;if(!moaRegs().length){e.preventDefault();return say('지도에서 찾을 지역을 먼저 골라 주세요.')}
@@ -257,7 +278,10 @@ $('rsel').onchange=e=>{if(e.target.id==='allreg'){allReg=e.target.checked;draw(t
 $('gu').onchange=e=>{const k=e.target.dataset.r;if(!k)return;togReg(k);saveReg();$('gu').querySelector(`[data-r="${k}"]`)?.focus()};
 $('fst').innerHTML='<option value="">상태 전체(제외 숨김)</option>'+opt(ST);
 for(const i of['q','fdeal','fst','sort'])$(i).oninput=()=>{draw(true);try{localStorage.setItem('sort',$('sort').value)}catch{}};try{$('sort').value=localStorage.getItem('sort')||'fit'}catch{}
-$('cond').onchange=e=>{const k=e.target.dataset.c;if(k)cond[k]=[...$('cond').querySelectorAll(`[data-c=${k}]`)].filter(a=>a.checked).map(a=>a.value);else{cond.sale=num($('csale').value)||null;cond.rent=num($('crent').value)||null}saveCond()};
+$('cond').onchange=e=>{const k=e.target.dataset.c;if(k){const v=e.target.value;cond[k]=e.target.checked?[...cond[k],v]:cond[k].filter(z=>z!==v)}else{cond.sale=num($('csale').value)||null;cond.rent=num($('crent').value)||null;cond.land=num($('cland').value)||null}tab='match';saveCond()};
+$('cond').onclick=e=>{const p=e.target.dataset.p;if(!p)return;const pick=o=>Object.fromEntries([...Object.keys(F),'sale','rent','land'].map(k=>[k,k in F?[...(o[k]||[])]:o[k]??null]));
+ if(p==='save'){cond.pref=pick(cond);toast('지금 체크한 것을 희망 조건으로 저장했습니다.')}if(p==='use')Object.assign(cond,pick(cond.pref));if(p==='clear'){Object.assign(cond,pick({}));cond.sites=[]}tab='match';saveCond()};
+$('re').onclick=()=>document.body.classList.contains('noauto')?(mode('web'),$('moa').scrollIntoView({block:'center'}),say('요청문을 보낼 서비스를 골라 주세요.')):find(focus?[focus]:cond.regions);
 $('list').onchange=e=>{if('ph' in e.target.dataset){const y=items.find(a=>a.id===e.target.closest('article').dataset.id),fs=[...e.target.files];e.target.value='';if(y&&fs.length)photos(y,fs);return}const k=e.target.dataset.f,x=items.find(a=>a.id===e.target.closest('article')?.dataset.id);if(!k||!x)return;x[k]=k in NUM?num(e.target.value):e.target.value;if(k in F){x.ev={...x.ev};if(x[k])x.ev[k]='직접 입력';else delete x.ev[k];x.g={...x.g};delete x.g[k]}save(x);if(e.target.tagName==='SELECT')draw(true);else pend=true};
 $('list').addEventListener('focusout',()=>setTimeout(()=>{if(pend)draw()},150));
 $('list').onclick=e=>{const a=e.target.dataset.a,x=items.find(i=>i.id===e.target.closest('article')?.dataset.id);if(!a||!x)return;
@@ -270,12 +294,12 @@ $('xls').onclick=()=>{const h=['판정','상태','제목','주소','거래','매
  const s=a=>{a=String(a??'').replace(/[\t\r\n]+/g,' ');return /^[=+\-@]/.test(a)?"'"+a:a};copy([h,...v.map(x=>[N[verdict(x)],x.status,x.title,x.addr,x.deal,x.price,x.dep,x.rent,...Object.keys(F).map(k=>x[k]?x[k]+(guess(x,k)?' 추정':''):'미표기'),x.land,x.floor,x.year,x.site,x.url,x.memo])].map(r=>r.map(s).join('\t')).join('\n'),`${v.length}건을 복사했습니다. 엑셀에 붙여넣으세요.`)};
 window.__t={inReg,known,REG};window.claude?.hot?.snapshot(()=>({p:$('paste').value,tab,open:[...open]}));
 const boot=d=>{if(d?.p)$('paste').value=d.p;if(d?.tab)tab=d.tab;if(d?.open)open=new Set(d.open);draw(true)};
-drawCond();drawReg();window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
+drawReg();window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
 (async()=>{const use=n=>window.claude?.use?window.claude.use(n).catch(()=>null):Promise.resolve(null);use('sample').then(s=>sample=s);use('assets').then(a=>assets=a);
  say('저장된 매물을 불러오는 중입니다…');const tm=setTimeout(()=>{if(!loaded)say('불러오기가 늦어지고 있습니다. 연결을 확인해 주세요.')},10000);
  const d=await use('db');if(!d){clearTimeout(tm);loaded=true;say('저장소에 연결되지 않았습니다. 추가한 매물은 이 화면에서만 보입니다.');return draw()}
  db=d;const mem=items.slice();mem.forEach(save);
  db.collection('listings').onSnapshot(s=>{clearTimeout(tm);if(!loaded){loaded=true;say('')}items=s.docs.map(a=>({...a.data(),id:a.id}));draw()},()=>{clearTimeout(tm);say('매물을 불러오지 못했습니다. 새로고침해 주세요.')});
- db.doc('settings/main').onSnapshot(s=>{if(s.exists){const v=s.data();for(const k in F)if(Array.isArray(v[k]))cond[k]=[...v[k]];if(Array.isArray(v.regions))cond.regions=v.regions.filter(okReg);cond.sale=v.sale??null;cond.rent=v.rent??null;if(!$('cond').contains(document.activeElement))drawCond();drawReg();draw()}},()=>{})})();
+ db.doc('settings/main').onSnapshot(s=>{if(s.exists){applyCond(s.data());draw()}},()=>{})})();
 }
 </script></body></html>
