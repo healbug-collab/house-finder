@@ -1,0 +1,73 @@
+name: Build Car APK
+on:
+  push:
+    branches: [main]
+    paths: ['car/**', '.github/workflows/car.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: car
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Check Android SDK (preinstalled on the runner)
+        run: echo "ANDROID_HOME=$ANDROID_HOME" && ls "$ANDROID_HOME/platforms" "$ANDROID_HOME/build-tools"
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Prepare Android project
+        run: bash scripts/ci-setup.sh
+      - name: Build APK
+        working-directory: car/android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleRelease --no-daemon --stacktrace
+      - name: Rename APK
+        run: cp android/app/build/outputs/apk/release/app-release.apk car-finder.apk
+      # Play Store bundle, signed with the private upload key kept in GitHub Secrets (skipped until the secrets exist)
+      - name: Build Play Store bundle (AAB)
+        env:
+          UPLOAD_KEYSTORE_B64: ${{ secrets.UPLOAD_KEYSTORE_B64 }}
+          UPLOAD_KEYSTORE_PASSWORD: ${{ secrets.UPLOAD_KEYSTORE_PASSWORD }}
+          UPLOAD_KEY_ALIAS: ${{ secrets.UPLOAD_KEY_ALIAS }}
+          UPLOAD_KEY_PASSWORD: ${{ secrets.UPLOAD_KEY_PASSWORD }}
+        run: |
+          if [ -z "$UPLOAD_KEYSTORE_B64" ]; then echo "No upload key secrets yet: skipping AAB"; exit 0; fi
+          echo "$UPLOAD_KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/upload.keystore"
+          # alias와 키 비밀번호는 비워 두면 키 파일에서 찾는다
+          export UPLOAD_KEY_PASSWORD="${UPLOAD_KEY_PASSWORD:-$UPLOAD_KEYSTORE_PASSWORD}"
+          export UPLOAD_KEY_ALIAS="${UPLOAD_KEY_ALIAS:-$(LC_ALL=C keytool -list -v -keystore "$RUNNER_TEMP/upload.keystore" -storepass:env UPLOAD_KEYSTORE_PASSWORD | sed -n 's/^Alias name: //p' | head -1)}"
+          cd android
+          UPLOAD_KEYSTORE_FILE="$RUNNER_TEMP/upload.keystore" ./gradlew bundleRelease --no-daemon
+          cp app/build/outputs/bundle/release/app-release.aab ../car-finder-play.aab
+          rm -f "$RUNNER_TEMP/upload.keystore"
+      - name: Keep the AAB for download (Actions page, signed-in only)
+        if: hashFiles('car/car-finder-play.aab') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: car-finder-play-aab
+          path: car/car-finder-play.aab
+      - uses: actions/upload-artifact@v4
+        with:
+          name: car-finder-apk
+          path: car/car-finder.apk
+      - name: Publish download link
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: car-v1.0.${{ github.run_number }}
+          name: 중고차 매물 정리함 1.0.${{ github.run_number }}
+          make_latest: false
+          files: car/car-finder.apk
+          body: |
+            휴대폰에서 아래 car-finder.apk 를 눌러 받은 뒤 설치하세요.
+            처음 설치할 때 "출처를 알 수 없는 앱 설치"를 허용해야 해요.
