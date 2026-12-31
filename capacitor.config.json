@@ -1,0 +1,6 @@
+{
+  "appId": "kr.site.jghouse",
+  "appName": "단독주택 매물 정리함",
+  "webDir": "www",
+  "android": { "allowMixedContent": false }
+}

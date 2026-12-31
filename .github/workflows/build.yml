@@ -1,0 +1,66 @@
+name: Build APK
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Check Android SDK (preinstalled on the runner)
+        run: echo "ANDROID_HOME=$ANDROID_HOME" && ls "$ANDROID_HOME/platforms" "$ANDROID_HOME/build-tools"
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Prepare Android project
+        run: bash scripts/ci-setup.sh
+      - name: Build APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleRelease --no-daemon --stacktrace
+      - name: Rename APK
+        run: cp android/app/build/outputs/apk/release/app-release.apk house-finder.apk
+      # Play Store bundle, signed with the private upload key kept in GitHub Secrets (skipped until the secrets exist)
+      - name: Build Play Store bundle (AAB)
+        env:
+          UPLOAD_KEYSTORE_B64: ${{ secrets.UPLOAD_KEYSTORE_B64 }}
+          UPLOAD_KEYSTORE_PASSWORD: ${{ secrets.UPLOAD_KEYSTORE_PASSWORD }}
+          UPLOAD_KEY_ALIAS: ${{ secrets.UPLOAD_KEY_ALIAS }}
+          UPLOAD_KEY_PASSWORD: ${{ secrets.UPLOAD_KEY_PASSWORD }}
+        run: |
+          if [ -z "$UPLOAD_KEYSTORE_B64" ]; then echo "No upload key secrets yet: skipping AAB"; exit 0; fi
+          echo "$UPLOAD_KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/upload.keystore"
+          cd android
+          UPLOAD_KEYSTORE_FILE="$RUNNER_TEMP/upload.keystore" ./gradlew bundleRelease --no-daemon
+          cp app/build/outputs/bundle/release/app-release.aab ../house-finder-play.aab
+          rm -f "$RUNNER_TEMP/upload.keystore"
+      - name: Keep the AAB for download (Actions page, signed-in only)
+        if: hashFiles('house-finder-play.aab') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: house-finder-play-aab
+          path: house-finder-play.aab
+      - uses: actions/upload-artifact@v4
+        with:
+          name: house-finder-apk
+          path: house-finder.apk
+      - name: Publish download link
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.${{ github.run_number }}
+          name: 단독주택 매물 정리함 1.0.${{ github.run_number }}
+          make_latest: true
+          files: house-finder.apk
+          body: |
+            휴대폰에서 아래 house-finder.apk 를 눌러 받은 뒤 설치하세요.
+            처음 설치할 때 "출처를 알 수 없는 앱 설치"를 허용해야 해요.
